@@ -11,9 +11,8 @@ export class RedisService implements OnModuleInit, OnModuleDestroy {
 
   onModuleInit() {
     const url = this.config.get<string>('REDIS_URL') ?? 'redis://localhost:6379';
-    this.client = new Redis(url, { lazyConnect: true });
-    this.client.on('error', (err) => this.logger.warn(`Redis error: ${err.message}`));
-    this.client.connect().catch((err) => this.logger.warn(`Redis connect failed: ${err.message}`));
+    this.client = new Redis(url, { lazyConnect: true, enableOfflineQueue: false });
+    this.client.on('error', (err) => this.logger.warn(`Redis unavailable: ${err.message}`));
   }
 
   onModuleDestroy() {
